@@ -258,7 +258,7 @@ body.open .next-wrap{display:flex}
     yt = new YT.Player('yt-main', {
       videoId: cfg.id,
       playerVars: {
-        start: cfg.start, end: cfg.end, playsinline: 1, controls: 0,
+        autoplay: 1, start: cfg.start, end: cfg.end, playsinline: 1, controls: 0,
         modestbranding: 1, rel: 0, disablekb: 1, iv_load_policy: 3, fs: 0
       },
       events: {

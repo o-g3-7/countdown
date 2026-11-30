@@ -81,6 +81,13 @@ body.open .next-wrap{display:flex}
 .cap{margin:16px 0 0;font-size:13px;color:var(--dim);direction:rtl}
 .cap a{color:var(--dim);text-decoration:underline}
 
+.vids{width:100%;max-width:440px;display:flex;justify-content:space-between;gap:12px;margin:4px 0 6px}
+.vitem{flex:1;display:flex;flex-direction:column;align-items:center}
+.player.small{max-width:none;border-radius:12px}
+.player.small .disc{width:44px;height:44px}
+.player.small .disc svg{width:14px;height:17px;margin-left:3px}
+.vcap{margin:8px 0 0;font-size:12px;color:var(--dim);direction:rtl;text-align:center}
+
 .fl-layer{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
 .fl{position:absolute;bottom:-40px;left:0;color:var(--rose);font-family:Georgia,serif;line-height:1;pointer-events:none;will-change:transform,opacity;animation-name:rise;animation-timing-function:ease-in;animation-fill-mode:forwards}
 @keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-105vh);opacity:0}}
@@ -134,12 +141,30 @@ body.open .next-wrap{display:flex}
       <span>رجوع</span>
     </a>
   </div>
+  <div class="vids">
+    <div class="vitem">
+      <div class="player small" id="player-tamer">
+        <button class="disc small" type="button" aria-label="Play Wlad ElHalal by Tamer Ashour">
+          <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1.5l20 12.5L2 26.5z"/></svg>
+        </button>
+      </div>
+      <p class="vcap">ولاد الحلال · تامر عاشور</p>
+    </div>
+    <div class="vitem">
+      <div class="player small" id="player-amr">
+        <button class="disc small" type="button" aria-label="Play We Malo by Amr Diab">
+          <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1.5l20 12.5L2 26.5z"/></svg>
+        </button>
+      </div>
+      <p class="vcap">وماله · عمرو دياب</p>
+    </div>
+  </div>
   <div class="song-body">
     <p class="eyebrow">the song</p>
-    <h1 class="title">وماله</h1>
-    <p class="artist">عمرو دياب · Amr Diab</p>
-    <div class="player" id="player">
-      <button class="disc" id="disc" type="button" aria-label="Play We Malo by Amr Diab">
+    <h1 class="title">ولا عاش ولا كان</h1>
+    <p class="artist">تووليت · TUL8TE</p>
+    <div class="player" id="player-main">
+      <button class="disc" id="disc-main" type="button" aria-label="Play Wala Ash Wala Kan by TUL8TE">
         <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1.5l20 12.5L2 26.5z"/></svg>
       </button>
     </div>
@@ -151,8 +176,12 @@ body.open .next-wrap{display:flex}
 
 <script>
 (function () {
-  var VIDEO = 'amy2fttDCb8';
-  var WATCH = 'https://www.youtube.com/watch?v=' + VIDEO;
+  /* videos: start/end in seconds; 0 means from the beginning / to the end */
+  var VIDEOS = {
+    main:  { id: 'CwKvsoCILOw', start: 24, end: 45, title: 'TUL8TE - Wala Ash Wala Kan' },
+    amr:   { id: 'amy2fttDCb8', start: 0,  end: 0,  title: 'Amr Diab - We Malo' },
+    tamer: { id: 'tcZgr2oM6kg', start: 0,  end: 0,  title: 'Tamer Ashour - Wlad ElHalal' }
+  };
   var START = new Date(2026, 6, 3, 0, 0, 0).getTime();
   var HASHES = { 3793071572: 1, 617276029: 1 };
 
@@ -230,19 +259,28 @@ body.open .next-wrap{display:flex}
     setTimeout(function () { layer.innerHTML = ''; }, 8000);
   });
 
-  /* player */
-  var player = document.getElementById('player');
-  var cap = document.getElementById('cap');
-  document.getElementById('disc').addEventListener('click', function () {
-    var frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
-    frame.title = 'Amr Diab - We Malo';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.setAttribute('allowfullscreen', '');
-    player.innerHTML = '';
-    player.appendChild(frame);
-    cap.innerHTML = 'لو الأغنية مشتغلتش، <a href="' + WATCH + '" target="_blank" rel="noopener">افتحها على يوتيوب</a>';
-  });
+  /* players */
+  function bindPlayer(key, capEl) {
+    var cfg = VIDEOS[key];
+    var box = document.getElementById('player-' + key);
+    if (!box) return;
+    box.querySelector('.disc').addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      var src = 'https://www.youtube-nocookie.com/embed/' + cfg.id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+      if (cfg.start) src += '&start=' + cfg.start;
+      if (cfg.end) src += '&end=' + cfg.end;
+      frame.src = src;
+      frame.title = cfg.title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.setAttribute('allowfullscreen', '');
+      box.innerHTML = '';
+      box.appendChild(frame);
+      if (capEl) capEl.innerHTML = 'لو الأغنية مشتغلتش، <a href="https://www.youtube.com/watch?v=' + cfg.id + '" target="_blank" rel="noopener">افتحها على يوتيوب</a>';
+    });
+  }
+  bindPlayer('main', document.getElementById('cap'));
+  bindPlayer('amr');
+  bindPlayer('tamer');
 
   render();
 })();

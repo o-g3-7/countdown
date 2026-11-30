@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#0D0A0B">
+<meta name="robots" content="noindex, nofollow">
+<title>For Gangona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@700&display=swap">
+<style>
+:root{color-scheme:dark only;--bg:#0D0A0B;--ink:#F3E6DA;--gold:#D4AF6A;--rose:#C2142F;--dim:rgba(243,230,218,.6)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);forced-color-adjust:none}
+body{color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);z-index:9;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+#gate .t{font-family:'Dancing Script',cursive;font-size:40px;color:var(--gold);margin:0}
+#gate input{width:100%;max-width:300px;padding:14px;font-size:22px;text-align:center;direction:rtl;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--ink);font-family:inherit;outline:none}
+#gate button{padding:12px 34px;font-size:20px;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-family:inherit;cursor:pointer}
+#gate .e{height:20px;margin:0;color:var(--rose);font-size:16px}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#gate.bad input{animation:sh .35s}
+
+/* ---------- pages ---------- */
+.page{display:none;min-height:100dvh;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.page.active{display:flex}
+
+.label{font-family:'Dancing Script',cursive;font-size:26px;color:var(--gold);margin:0 0 2px}
+.sub{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 26px}
+#days{font-family:'Dancing Script',cursive;font-size:104px;line-height:.92;color:var(--gold);margin:0;font-variant-numeric:tabular-nums}
+#daysUnit{font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:6px 0 22px}
+.grid{display:flex;justify-content:center;gap:10px;margin:0 0 30px;width:100%;max-width:440px}
+.cell{flex:1;max-width:96px;border:1px solid rgba(212,175,106,.4);border-radius:14px;padding:10px 4px}
+.cell b{display:block;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--ink)}
+.cell span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+
+#heart{display:block;width:118px;margin:0 auto;background:none;border:0;padding:0;cursor:pointer;color:var(--gold);-webkit-tap-highlight-color:transparent}
+#heart svg{width:118px;height:118px;fill:none;stroke:currentColor;stroke-width:.9;stroke-linejoin:round;animation:beat 1.8s ease-in-out infinite;transition:fill .8s,color .8s}
+#heart:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:12px}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hint{margin:14px 0 0;font-size:17px;color:var(--dim)}
+body.open .hint{display:none}
+body.open #heart svg{fill:#C2142F;stroke:#C2142F;color:#C2142F;animation-duration:1.1s}
+body.open #heart svg path{fill:#C2142F;stroke:#C2142F}
+
+.msg{display:none;margin-top:8px;width:100%;max-width:440px}
+body.open .msg{display:block}
+.msg p{margin:0 0 14px;font-size:22px;line-height:1.5;color:var(--ink);opacity:0;transform:translateY(8px)}
+.msg p:first-child,.msg p:last-child{font-family:'Dancing Script',cursive;font-size:30px;font-weight:700;color:var(--gold)}
+body.open .msg p{animation:in .9s forwards;animation-delay:calc(var(--i)*1.1s)}
+@keyframes in{to{opacity:1;transform:none}}
+
+.next-wrap{display:none;margin:30px 0 0;justify-content:center;width:100%}
+body.open .next-wrap{display:flex}
+.next{display:inline-flex;align-items:center;gap:9px;direction:rtl;color:var(--gold);text-decoration:none;font-size:15px;line-height:1.2;padding:11px 18px;border:1px solid rgba(212,175,106,.42);border-radius:999px;-webkit-tap-highlight-color:transparent}
+.next:active{background:rgba(212,175,106,.14)}
+.next:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.chev{width:7px;height:11px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- song page ---------- */
+#page2{justify-content:flex-start;padding-top:20px}
+.top{width:100%;max-width:440px;display:flex;justify-content:flex-start}
+.back{display:inline-flex;align-items:center;gap:8px;direction:rtl;padding:9px 14px;border-radius:999px;color:var(--gold);text-decoration:none;font-size:15px;opacity:.9;-webkit-tap-highlight-color:transparent}
+.back:active{background:rgba(212,175,106,.14)}
+.back:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.song-body{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0 0}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);margin:0 0 18px}
+.title{font-size:60px;line-height:1.05;color:var(--gold);margin:0 0 10px;font-weight:600;direction:rtl}
+.artist{font-size:19px;color:var(--ink);margin:0 0 34px;opacity:.85;direction:rtl}
+.player{position:relative;width:100%;max-width:330px;aspect-ratio:16/9;border-radius:18px;border:1px solid rgba(212,175,106,.45);background:#120E0F;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.disc{width:78px;height:78px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:halo 3.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.disc svg{width:22px;height:26px;fill:currentColor;margin-left:6px}
+.disc:active{transform:scale(.96);background:rgba(212,175,106,.14)}
+.disc:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
+@keyframes halo{0%,100%{box-shadow:0 0 0 0 rgba(212,175,106,.26)}50%{box-shadow:0 0 0 14px rgba(212,175,106,0)}}
+.cap{margin:16px 0 0;font-size:13px;color:var(--dim);direction:rtl}
+.cap a{color:var(--dim);text-decoration:underline}
+
+.fl-layer{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.fl{position:absolute;bottom:-40px;left:0;color:var(--rose);font-family:Georgia,serif;line-height:1;pointer-events:none;will-change:transform,opacity;animation-name:rise;animation-timing-function:ease-in;animation-fill-mode:forwards}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-105vh);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){#heart svg,.disc{animation:none}.fl{animation:none;opacity:0}.msg p{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <p class="t">For Gangona</p>
+  <input id="pw" type="text" dir="rtl" placeholder="كلمة السر" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button type="button" id="open">Open</button>
+  <p class="e" id="er"></p>
+</div>
+
+<main id="page1" class="page">
+  <p class="label">Since the day we first talked</p>
+  <p class="sub">3 July 2026</p>
+  <p id="days">0</p>
+  <p id="daysUnit">days</p>
+  <div class="grid">
+    <div class="cell"><b id="hh">00</b><span>hours</span></div>
+    <div class="cell"><b id="mm">00</b><span>minutes</span></div>
+    <div class="cell"><b id="ss">00</b><span>seconds</span></div>
+  </div>
+  <button id="heart" aria-label="Open the message">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>
+  </button>
+  <p class="hint">Tap the heart</p>
+  <div class="msg">
+    <p style="--i:0">Happy birthday ya rooh albi, w 3o2bal el 3omr kolo ya Gangona ahsan w a7la wa7da.</p>
+    <p style="--i:1">Since 3/7 you&#39;ve been the best person in my life, and I love your smile and your beautiful eyes ya 7elwa.</p>
+    <p style="--i:2">You&#39;re the one who changes my day and makes it better.</p>
+    <p style="--i:3">Thank you for always being there, and for making me laugh even on my worst days.</p>
+    <p style="--i:4">I love talking to you every day, even when I have nothing to say, I just love talking to you.</p>
+    <p style="--i:5">Love u Gangona ❤️❤️❤️</p>
+  </div>
+  <div class="next-wrap">
+    <a class="next" href="#song">
+      <span>الصفحة التانية</span>
+      <svg class="chev" viewBox="0 0 7 11" aria-hidden="true"><path d="M6 1L1.5 5.5 6 10"/></svg>
+    </a>
+  </div>
+</main>
+
+<section id="page2" class="page">
+  <div class="top">
+    <a class="back" href="#">
+      <svg class="chev" viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg>
+      <span>رجوع</span>
+    </a>
+  </div>
+  <div class="song-body">
+    <p class="eyebrow">the song</p>
+    <h1 class="title">وماله</h1>
+    <p class="artist">عمرو دياب · Amr Diab</p>
+    <div class="player" id="player">
+      <button class="disc" id="disc" type="button" aria-label="Play We Malo by Amr Diab">
+        <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1.5l20 12.5L2 26.5z"/></svg>
+      </button>
+    </div>
+    <p class="cap" id="cap">اضغط لتشغيل الأغنية</p>
+  </div>
+</section>
+
+<div class="fl-layer" id="hearts" aria-hidden="true"></div>
+
+<script>
+(function () {
+  var VIDEO = 'amy2fttDCb8';
+  var WATCH = 'https://www.youtube.com/watch?v=' + VIDEO;
+  var START = new Date(2026, 6, 3, 0, 0, 0).getTime();
+  var HASHES = { 3793071572: 1, 617276029: 1 };
+
+  function hashPassword(value) {
+    var normalized = String(value).replace(/\u0640/g, '').trim().split(/\s+/).join(' ').toLowerCase();
+    var hash = 5381;
+    for (var i = 0; i < normalized.length; i++) hash = ((hash * 33) ^ normalized.charCodeAt(i)) >>> 0;
+    return hash;
+  }
+
+  var gate = document.getElementById('gate');
+  var pw = document.getElementById('pw');
+  var err = document.getElementById('er');
+
+  function tryOpen() {
+    if (HASHES[hashPassword(pw.value)]) {
+      gate.style.display = 'none';
+      pw.value = '';
+      render();
+    } else {
+      gate.classList.add('bad');
+      err.textContent = 'Try again';
+      setTimeout(function () { gate.classList.remove('bad'); err.textContent = ''; }, 800);
+    }
+  }
+  document.getElementById('open').addEventListener('click', tryOpen);
+  pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryOpen(); });
+
+  /* pages */
+  var page1 = document.getElementById('page1');
+  var page2 = document.getElementById('page2');
+  function render() {
+    var song = location.hash.indexOf('song') > -1;
+    page1.classList.toggle('active', !song);
+    page2.classList.toggle('active', song);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', render);
+
+  /* counter */
+  var days = document.getElementById('days');
+  var hh = document.getElementById('hh');
+  var mm = document.getElementById('mm');
+  var ss = document.getElementById('ss');
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var total = Math.floor(Math.max(0, Date.now() - START) / 1000);
+    days.textContent = Math.floor(total / 86400).toLocaleString();
+    hh.textContent = pad(Math.floor((total % 86400) / 3600));
+    mm.textContent = pad(Math.floor((total % 3600) / 60));
+    ss.textContent = pad(total % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* heart */
+  var opened = false;
+  var layer = document.getElementById('hearts');
+  document.getElementById('heart').addEventListener('click', function () {
+    if (opened) return;
+    opened = true;
+    document.body.classList.add('open');
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement('span');
+      s.className = 'fl';
+      s.textContent = '\u2665';
+      s.style.left = (Math.random() * 96) + 'vw';
+      s.style.fontSize = (14 + Math.random() * 18) + 'px';
+      s.style.animationDelay = (Math.random() * 1.2) + 's';
+      s.style.animationDuration = (3 + Math.random() * 2) + 's';
+      frag.appendChild(s);
+    }
+    layer.appendChild(frag);
+    setTimeout(function () { layer.innerHTML = ''; }, 8000);
+  });
+
+  /* player */
+  var player = document.getElementById('player');
+  var cap = document.getElementById('cap');
+  document.getElementById('disc').addEventListener('click', function () {
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    frame.title = 'Amr Diab - We Malo';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.setAttribute('allowfullscreen', '');
+    player.innerHTML = '';
+    player.appendChild(frame);
+    cap.innerHTML = 'لو الأغنية مشتغلتش، <a href="' + WATCH + '" target="_blank" rel="noopener">افتحها على يوتيوب</a>';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

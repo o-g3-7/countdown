@@ -96,6 +96,18 @@ body.open .next-wrap{display:flex}
 .photos img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(212,175,106,.55);background:#120E0F}
 .photos .row{display:flex;gap:12px}
 .photos .row img{flex:1;min-width:0;width:50%;object-fit:cover;border-radius:14px}
+
+.photos .flip{perspective:1000px;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:1;min-width:0}
+.photos .row .flip{display:flex}
+.fi{display:grid;width:100%;transition:transform .7s;transform-style:preserve-3d;position:relative}
+.flip.on .fi{transform:rotateY(180deg)}
+.ff,.fb{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden}
+.ff{display:flex}
+.photos .ff img{border:1px solid rgba(212,175,106,.55);border-radius:18px;height:100%}
+.photos .row .ff img{object-fit:cover;border-radius:14px}
+.photos .row .ff,.photos .row .fb{border-radius:14px}
+.fb{transform:rotateY(180deg);background:#120E0F;border:1px solid rgba(212,175,106,.55);display:flex;align-items:center;justify-content:center;padding:18px;min-height:120px}
+.fb p{margin:0;text-align:center;direction:rtl;font-family:'Amiri','Cormorant Garamond',serif;font-size:28px;color:var(--gold);line-height:1.5}
 .photos .pc{margin:0;text-align:center;direction:rtl;font-family:'Amiri','Cormorant Garamond',serif;font-size:26px;color:var(--gold);line-height:1.3}
 
 .fl-layer{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
@@ -162,13 +174,12 @@ body.open .next-wrap{display:flex}
       </button>
     </div>
     <div class="photos">
-      <img src="1-photo1.jpg" alt="" loading="lazy">
+      <div class="flip" tabindex="0" role="button" aria-pressed="false"><div class="fi"><div class="ff"><img src="1-photo1.jpg" alt="" loading="lazy"></div><div class="fb"><p>كل سنه وانتِ طيبه يا احلي جوجو</p></div></div></div>
       <div class="row">
-        <img src="2-photo2.jpg" alt="" loading="lazy">
-        <img src="3-photo3.jpg" alt="" loading="lazy">
+        <div class="flip" tabindex="0" role="button" aria-pressed="false"><div class="fi"><div class="ff"><img src="2-photo2.jpg" alt="" loading="lazy"></div><div class="fb"><p></p></div></div></div>
+        <div class="flip" tabindex="0" role="button" aria-pressed="false"><div class="fi"><div class="ff"><img src="3-photo3.jpg" alt="" loading="lazy"></div><div class="fb"><p></p></div></div></div>
       </div>
-      <img src="4-photo4.jpg" alt="" loading="lazy">
-      <p class="pc">احسن طبق</p>
+      <div class="flip" tabindex="0" role="button" aria-pressed="false"><div class="fi"><div class="ff"><img src="4-photo4.jpg" alt="" loading="lazy"></div><div class="fb"><p>احسن طبق</p></div></div></div>
     </div>
   </div>
 </section>
@@ -271,8 +282,16 @@ body.open .next-wrap{display:flex}
   }
   if (box) box.addEventListener('click', toggle);
 
+  /* photo flip */
+  Array.prototype.forEach.call(document.querySelectorAll('.flip'), function (f) {
+    function go() { var on = f.classList.toggle('on'); f.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    f.addEventListener('click', go);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
   render();
 })();
 </script>
 </body>
 </html>
+

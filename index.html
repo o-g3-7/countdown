@@ -9,7 +9,7 @@
 <title>For Gangona</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@700&display=swap">
 <style>
 :root{color-scheme:dark only;--bg:#0D0A0B;--ink:#F3E6DA;--gold:#D4AF6A;--rose:#C2142F;--dim:rgba(243,230,218,.6)}
 *{box-sizing:border-box}
@@ -29,7 +29,7 @@ body{color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:
 .page{display:none;min-height:100dvh;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .page.active{display:flex}
 
-.label{font-family:'Dancing Script',cursive;font-size:26px;color:var(--gold);margin:0 0 2px}
+.label{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:30px;line-height:1.15;color:var(--gold);margin:0 0 4px}
 .sub{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 26px}
 #days{font-family:'Dancing Script',cursive;font-size:104px;line-height:.92;color:var(--gold);margin:0;font-variant-numeric:tabular-nums}
 #daysUnit{font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:6px 0 22px}
@@ -64,12 +64,12 @@ body.open .next-wrap{display:flex}
 /* ---------- song page ---------- */
 #page2{justify-content:flex-start;padding-top:20px}
 .top{width:100%;max-width:440px;display:flex;justify-content:flex-start}
-.back{display:inline-flex;align-items:center;gap:8px;direction:rtl;padding:9px 14px;border-radius:999px;color:var(--gold);text-decoration:none;font-size:15px;opacity:.9;-webkit-tap-highlight-color:transparent}
+.back{display:inline-flex;align-items:center;gap:8px;direction:ltr;padding:9px 14px;border-radius:999px;color:var(--gold);text-decoration:none;font-size:15px;opacity:.9;-webkit-tap-highlight-color:transparent}
 .back:active{background:rgba(212,175,106,.14)}
 .back:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
 .song-body{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0 0}
 .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);margin:0 0 18px}
-.title{font-size:60px;line-height:1.05;color:var(--gold);margin:0 0 10px;font-weight:600;direction:rtl}
+.title{font-size:26px;line-height:1.25;color:var(--gold);margin:0 0 26px;font-weight:600;direction:ltr}
 .artist{font-size:19px;color:var(--ink);margin:0 0 34px;opacity:.85;direction:rtl}
 .player{position:relative;width:100%;max-width:330px;aspect-ratio:16/9;border-radius:18px;border:1px solid rgba(212,175,106,.45);background:#120E0F;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -138,37 +138,16 @@ body.open .next-wrap{display:flex}
   <div class="top">
     <a class="back" href="#">
       <svg class="chev" viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg>
-      <span>رجوع</span>
+      <span>Back</span>
     </a>
   </div>
-  <div class="vids">
-    <div class="vitem">
-      <div class="player small" id="player-tamer">
-        <button class="disc small" type="button" aria-label="Play Wlad ElHalal by Tamer Ashour">
-          <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1.5l20 12.5L2 26.5z"/></svg>
-        </button>
-      </div>
-      <p class="vcap">ولاد الحلال · تامر عاشور</p>
-    </div>
-    <div class="vitem">
-      <div class="player small" id="player-amr">
-        <button class="disc small" type="button" aria-label="Play We Malo by Amr Diab">
-          <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1.5l20 12.5L2 26.5z"/></svg>
-        </button>
-      </div>
-      <p class="vcap">وماله · عمرو دياب</p>
-    </div>
-  </div>
   <div class="song-body">
-    <p class="eyebrow">the song</p>
-    <h1 class="title">ولا عاش ولا كان</h1>
-    <p class="artist">تووليت · TUL8TE</p>
+    <h1 class="title">TUL8TE - Wala Ash Wala Kan</h1>
     <div class="player" id="player-main">
       <button class="disc" id="disc-main" type="button" aria-label="Play Wala Ash Wala Kan by TUL8TE">
         <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1.5l20 12.5L2 26.5z"/></svg>
       </button>
     </div>
-    <p class="cap" id="cap">اضغط لتشغيل الأغنية</p>
   </div>
 </section>
 
@@ -178,9 +157,7 @@ body.open .next-wrap{display:flex}
 (function () {
   /* videos: start/end in seconds; 0 means from the beginning / to the end */
   var VIDEOS = {
-    main:  { id: 'CwKvsoCILOw', start: 24, end: 45, title: 'TUL8TE - Wala Ash Wala Kan' },
-    amr:   { id: 'amy2fttDCb8', start: 0,  end: 0,  title: 'Amr Diab - We Malo' },
-    tamer: { id: 'tcZgr2oM6kg', start: 0,  end: 0,  title: 'Tamer Ashour - Wlad ElHalal' }
+    main:  { id: 'CwKvsoCILOw', start: 24, end: 45, title: 'TUL8TE - Wala Ash Wala Kan' }
   };
   var START = new Date(2026, 6, 3, 0, 0, 0).getTime();
   var HASHES = { 3793071572: 1, 617276029: 1 };
@@ -260,7 +237,7 @@ body.open .next-wrap{display:flex}
   });
 
   /* players */
-  function bindPlayer(key, capEl) {
+  function bindPlayer(key) {
     var cfg = VIDEOS[key];
     var box = document.getElementById('player-' + key);
     if (!box) return;
@@ -275,12 +252,9 @@ body.open .next-wrap{display:flex}
       frame.setAttribute('allowfullscreen', '');
       box.innerHTML = '';
       box.appendChild(frame);
-      if (capEl) capEl.innerHTML = 'لو الأغنية مشتغلتش، <a href="https://www.youtube.com/watch?v=' + cfg.id + '" target="_blank" rel="noopener">افتحها على يوتيوب</a>';
     });
   }
-  bindPlayer('main', document.getElementById('cap'));
-  bindPlayer('amr');
-  bindPlayer('tamer');
+  bindPlayer('main');
 
   render();
 })();

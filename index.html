@@ -72,8 +72,7 @@ body.open .next-wrap{display:flex}
 .title{font-size:26px;line-height:1.25;color:var(--gold);margin:0 0 26px;font-weight:600;direction:ltr}
 .artist{font-size:19px;color:var(--ink);margin:0 0 34px;opacity:.85;direction:rtl}
 .player{position:relative;width:100%;max-width:330px;aspect-ratio:16/9;border-radius:18px;border:1px solid rgba(212,175,106,.45);background:#120E0F;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player .yt{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.player video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
 .player .cover{position:absolute;inset:0;z-index:2;background:#120E0F;pointer-events:none}
 .player #disc-main{z-index:3;position:relative}
 .disc .ic-pause{display:none}
@@ -150,7 +149,7 @@ body.open .next-wrap{display:flex}
   <div class="song-body">
     <h1 class="title">TUL8TE - Wala Ash Wala Kan</h1>
     <div class="player" id="player-main">
-      <div class="yt" id="yt-main"></div>
+      <video id="clip" src="1-clip.mp4" playsinline webkit-playsinline preload="auto"></video>
       <div class="cover" aria-hidden="true"></div>
       <button class="disc" id="disc-main" type="button" aria-label="Play or pause Wala Ash Wala Kan by TUL8TE">
         <svg class="ic ic-play" viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1.5l20 12.5L2 26.5z"/></svg>
@@ -164,10 +163,6 @@ body.open .next-wrap{display:flex}
 
 <script>
 (function () {
-  /* videos: start/end in seconds; 0 means from the beginning / to the end */
-  var VIDEOS = {
-    main:  { id: 'CwKvsoCILOw', start: 23, end: 46, title: 'TUL8TE - Wala Ash Wala Kan' }
-  };
   var START = new Date(2026, 6, 3, 0, 0, 0).getTime();
   var HASHES = { 3793071572: 1, 617276029: 1 };
 
@@ -245,57 +240,21 @@ body.open .next-wrap{display:flex}
     setTimeout(function () { layer.innerHTML = ''; }, 8000);
   });
 
-  /* audio-only player: hidden YouTube iframe, custom play/pause */
+  /* audio-only player: hidden video element, custom play/pause */
   var box = document.getElementById('player-main');
   var disc = document.getElementById('disc-main');
-  var cfg = VIDEOS.main;
-  var yt = null, ytWant = false;
-
+  var clip = document.getElementById('clip');
   function setPlaying(on) { if (disc) disc.classList.toggle('playing', !!on); }
-
-  function initPlayer() {
-    if (yt || !window.YT || !YT.Player) return;
-    yt = new YT.Player('yt-main', {
-      videoId: cfg.id,
-      playerVars: {
-        autoplay: 1, start: cfg.start, end: cfg.end, playsinline: 1, controls: 0,
-        modestbranding: 1, rel: 0, disablekb: 1, iv_load_policy: 3, fs: 0
-      },
-      events: {
-        onReady: function () {
-          if (ytWant) { ytWant = false; yt.playVideo(); }
-        },
-        onStateChange: function (e) {
-          if (e.data === 1) setPlaying(true);
-          else if (e.data === 2 || e.data === 0) setPlaying(false);
-        }
-      }
-    });
+  if (clip) {
+    clip.addEventListener('play', function () { setPlaying(true); });
+    clip.addEventListener('pause', function () { setPlaying(false); });
+    clip.addEventListener('ended', function () { setPlaying(false); clip.currentTime = 0; });
   }
-
-  function loadYT(cb) {
-    if (window.YT && window.YT.Player) return cb();
-    window.__ytQueue = window.__ytQueue || [];
-    window.__ytQueue.push(cb);
-    if (window.__ytLoading) return;
-    window.__ytLoading = true;
-    window.onYouTubeIframeAPIReady = function () {
-      var q = window.__ytQueue || [];
-      window.__ytQueue = [];
-      for (var i = 0; i < q.length; i++) q[i]();
-    };
-    var tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-  }
-
   function toggle() {
-    if (!yt) { ytWant = true; loadYT(initPlayer); return; }
-    var st = yt.getPlayerState ? yt.getPlayerState() : -1;
-    if (st === 1) { yt.pauseVideo(); }
-    else { if (st === 0) yt.seekTo(cfg.start, true); yt.playVideo(); }
+    if (!clip) return;
+    if (clip.paused) { var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
+    else clip.pause();
   }
-
   if (box) box.addEventListener('click', toggle);
 
   render();
